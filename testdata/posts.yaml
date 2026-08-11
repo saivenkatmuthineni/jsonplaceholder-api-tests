@@ -1,0 +1,23 @@
+# Test data for the /posts suites. Loaded into Robot Framework as a YAML
+# variable file (Settings -> Variables ../testdata/posts.yaml). Nested
+# mappings become dot-accessible (e.g. ${GET_POST.valid_id}) as well as
+# item-accessible (${GET_POST}[valid_id]).
+
+GET_POST:
+  valid_id: 1
+  valid_id_expected_status: 200
+  invalid_id: 999999
+  invalid_id_expected_status: 404
+
+CREATE_POST:
+  title: Test Post Title
+  body: Test post body content.
+  userId: 1
+  expected_status: 201
+
+UPDATE_POST:
+  id: 1
+  title: Updated Title
+  body: Updated body content.
+  userId: 1
+  expected_status: 200
